@@ -25,7 +25,9 @@ const PORT = process.env.PORT || 3000;
 // ---------- Database pool ----------
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
+    ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : false,
 });
+
 
 // ---------- Security middleware ----------
 app.use(helmet());
@@ -49,24 +51,27 @@ app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
 // ---------- Session ----------
-app.use(
-    session({
-        store: new pgSession({
-            pool: pool,
-            tableName: "sessions",
-            createTableIfMissing: true,
-        }),
-        secret: process.env.SESSION_SECRET || "dev-secret-change-me",
-        resave: false,
-        saveUninitialized: false,
-        cookie: {
-            maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-        },
-    })
-);
+const sessionConfig = {
+    secret: process.env.SESSION_SECRET || "dev-secret-change-me",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+    },
+};
+
+if (process.env.DATABASE_URL) {
+    sessionConfig.store = new pgSession({
+        pool: pool,
+        tableName: "sessions",
+        createTableIfMissing: true,
+    });
+}
+
+app.use(session(sessionConfig));
 
 // ---------- Health check ----------
 app.get("/api/health", (_req, res) => {
@@ -97,13 +102,15 @@ app.get("*", (_req, res) => {
     res.sendFile(path.join(publicDir, "index.html"));
 });
 
-// ---------- Start server ----------
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-    console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
-    console.log(`Frontend served from: ${publicDir}`);
-    console.log(`Database connected via DATABASE_URL`);
-    console.log(`Public origin: ${process.env.PUBLIC_ORIGIN || "http://localhost:3000"}`);
-});
+// ---------- Start server (local dev only) ----------
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+        console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
+        console.log(`Frontend served from: ${publicDir}`);
+        console.log(`Database connected via DATABASE_URL`);
+        console.log(`Public origin: ${process.env.PUBLIC_ORIGIN || "http://localhost:3000"}`);
+    });
+}
 
 module.exports = app;
