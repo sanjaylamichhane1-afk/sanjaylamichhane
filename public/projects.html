@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore business, digital and personal development projects.">
+
+    <title>Projects | SANJAYA LAMICHHANE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/projects.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/projects.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="Sanjaya Lamichhane logo" class="logo-img">SANJAYA<span>LAMICHHANE.</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="profile.html" class="nav-link">Professional Profile</a></li>
+            <li><a href="about.html" class="nav-link">About Me</a></li>
+            <li><a href="experience.html" class="nav-link">Experience</a></li>
+            <li><a href="projects.html" class="nav-link active">Projects</a></li>
+            <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+            <li><a href="resume.html" class="nav-link">My CV</a></li>
+            <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- PROJECT HERO -->
+
+    <section class="projects-hero">
+
+        <div class="container">
+
+            <p class="eyebrow reveal">MY WORK / 04</p>
+
+            <h1 class="reveal">
+                Ideas into
+                <span>practical projects.</span>
+            </h1>
+
+            <p class="projects-intro reveal">
+                A collection of projects that reflect my
+                interests in business, digital development,
+                organisation and continuous learning.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT FILTERS -->
+
+    <section class="projects-section">
+
+        <div class="container">
+
+            <div class="project-filter-area reveal">
+
+                <div>
+                    <p class="eyebrow">SELECT A CATEGORY</p>
+                    <h2>Selected projects</h2>
+                </div>
+
+                <div class="project-filters"
+                     role="group"
+                     aria-label="Filter projects">
+
+                    <button class="filter-btn active"
+                            data-filter="all"
+                            aria-pressed="true">
+                        All
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="business"
+                            aria-pressed="false">
+                        Business
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="digital"
+                            aria-pressed="false">
+                        Digital
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="creative"
+                            aria-pressed="false">
+                        Creative
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT CARDS -->
+
+            <div class="projects-grid" id="projectsGrid">
+
+
+                <!-- PROJECT 1 -->
+
+                <article class="project-card reveal"
+                         data-category="business digital">
+
+                    <div class="project-image">
+
+                        <img src="assets/images/sangan-project.jpg"
+                             alt="SANGAN Café website project"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                        <div class="project-image-placeholder">
+                            <span>SANGAN CAFÉ</span>
+                            <p>Business website concept</p>
+                        </div>
+
+                        <span class="project-status">IN DEVELOPMENT</span>
+
+                    </div>
+
+                    <div class="project-content">
+
+                        <p class="project-category">
+                            BUSINESS / DIGITAL
+                        </p>
+
+                        <h3>SANGAN Café</h3>
+
+                        <p>
+                            A café business website project
+                            focused on brand identity, customer
+                            experience, online ordering and
+                            business operations.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>Business Planning</span>
+                            <span>Web Development</span>
+                            <span>Customer Experience</span>
+                        </div>
+
+                        <a href="project-details.html#sangan"
+                           class="project-link">
+                            Explore project <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 2 -->
+
+                <article class="project-card reveal"
+                         data-category="digital creative">
+
+                    <div class="project-image">
+
+                        <img src="assets/images/portfolio-project.jpg"
+                             alt="Personal portfolio website development"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                        <div class="project-image-placeholder">
+                            <span>PERSONAL PORTFOLIO</span>
+                            <p>Professional website development</p>
+                        </div>
+
+                        <span class="project-status">IN DEVELOPMENT</span>
+
+                    </div>
+
+                    <div class="project-content">
+
+                        <p class="project-category">
+                            DIGITAL / CREATIVE
+                        </p>
+
+                        <h3>Personal Portfolio Website</h3>
+
+                        <p>
+                            Designing and developing a personal
+                            portfolio to present professional
+                            background, education, experience
+                            and projects.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                        <a href="project-details.html#portfolio"
+                           class="project-link">
+                            Explore project <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 3 -->
+
+                <article class="project-card reveal"
+                         data-category="creative business">
+
+                    <div class="project-image">
+
+                        <div class="project-image-placeholder research-placeholder">
+                            <span>IDEAS & RESEARCH</span>
+                            <p>Independent learning</p>
+                        </div>
+
+                        <span class="project-status">ONGOING</span>
+
+                    </div>
+
+                    <div class="project-content">
+
+                        <p class="project-category">
+                            CREATIVE / BUSINESS
+                        </p>
+
+                        <h3>Independent Learning & Research</h3>
+
+                        <p>
+                            An ongoing collection of personal
+                            research, writing and learning
+                            activities exploring business,
+                            psychology and personal development.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>Research</span>
+                            <span>Writing</span>
+                            <span>Critical Thinking</span>
+                        </div>
+
+                        <a href="project-details.html#research"
+                           class="project-link">
+                            Explore project <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <p class="no-projects" id="noProjects" hidden>
+                No projects found in this category.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT APPROACH -->
+
+    <section class="project-approach">
+
+        <div class="container approach-grid">
+
+            <div>
+                <p class="eyebrow">MY APPROACH / 05</p>
+                <h2>
+                    Learning by
+                    <span>creating.</span>
+                </h2>
+            </div>
+
+            <div class="approach-text">
+
+                <p>
+                    I believe that practical learning becomes
+                    more meaningful when knowledge is applied
+                    to real projects.
+                </p>
+
+                <p>
+                    Each project gives me an opportunity to
+                    understand a problem, organise ideas,
+                    explore possible solutions and improve
+                    through practice.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="page-section">
+
+        <div class="container">
+
+            <div class="cv-panel reveal">
+
+                <div>
+                    <p class="eyebrow">WORK WITH ME</p>
+
+                    <h3>Interested in my work?</h3>
+
+                    <p>
+                        I welcome professional conversations,
+                        collaboration and opportunities to learn.
+                    </p>
+                </div>
+
+                <a href="index.html#contact" class="btn btn-primary">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="Sanjaya Lamichhane logo" class="logo-img">SANJAYA<span>LAMICHHANE.</span>
+        </a>
+
+        <p>© <span id="currentYear"></span> SANJAYA LAMICHHANE.</p>
+
+        <a href="index.html" class="footer-link">
+            HOME ↑
+        </a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

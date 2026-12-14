@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Owner dashboard — manage profile, projects and portfolio content.">
+    <title>Owner Dashboard | Personal Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar" id="sidebar">
+
+            <a href="index.html" class="dashboard-logo">
+                SANJAYA<span>LAMICHHANE.</span>
+            </a>
+
+            <div class="sidebar-profile">
+                <div class="sidebar-avatar">YN</div>
+                <div>
+                    <h3>Website Owner</h3>
+                    <p>Administrator</p>
+                </div>
+            </div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-navigation">
+                <a href="#overview" class="sidebar-link active">
+                    <span>⌂</span> Overview
+                </a>
+                <a href="#profile" class="sidebar-link">
+                    <span>👤</span> Profile
+                </a>
+                <a href="#education" class="sidebar-link">
+                    <span>🎓</span> Education
+                </a>
+                <a href="#experience" class="sidebar-link">
+                    <span>💼</span> Experience
+                </a>
+                <a href="#projects" class="sidebar-link">
+                    <span>📁</span> Projects
+                </a>
+                <a href="#messages" class="sidebar-link">
+                    <span>✉</span> Messages
+                </a>
+
+                <p class="sidebar-label">MANAGEMENT</p>
+
+                <a href="#documents" class="sidebar-link">
+                    <span>📄</span> CV & Documents
+                </a>
+                <a href="#settings" class="sidebar-link">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button type="button" id="sidebarToggle" class="sidebar-toggle">
+                    ☰ Toggle Menu
+                </button>
+                <button type="button" id="logoutButton" class="sidebar-logout">
+                    <span>↪</span> Log Out
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <button type="button" class="sidebar-toggle" id="sidebarToggleMobile" aria-label="Toggle navigation">
+                    ☰
+                </button>
+                <div>
+                    <p class="topbar-label">PERSONAL PORTFOLIO</p>
+                    <h2>Owner Dashboard</h2>
+                </div>
+                <div class="topbar-right">
+                    <span class="dashboard-status">Frontend Preview</span>
+                    <div class="topbar-avatar">YN</div>
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="dashboard-section active">
+                <div class="dashboard-welcome">
+                    <div>
+                        <p class="eyebrow">YOUR WORKSPACE</p>
+                        <h1>Welcome back, <span>Owner.</span></h1>
+                        <p>Manage your professional presence from one place.</p>
+                    </div>
+                    <a href="index.html" class="dashboard-view-button">View Public Website ↗</a>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>Total Projects</p>
+                        <h3 id="projectCount">3</h3>
+                        <span>Portfolio projects</span>
+                    </article>
+                    <article class="stat-card">
+                        <p>Education Records</p>
+                        <h3 id="educationCount">2</h3>
+                        <span>Qualifications</span>
+                    </article>
+                    <article class="stat-card">
+                        <p>Experience Records</p>
+                        <h3 id="experienceCount">1</h3>
+                        <span>Work history entries</span>
+                    </article>
+                    <article class="stat-card">
+                        <p>Messages</p>
+                        <h3>0</h3>
+                        <span>Demo message count</span>
+                    </article>
+                </div>
+
+                <div class="dashboard-content-grid">
+                    <article class="dashboard-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="eyebrow">QUICK ACCESS</p>
+                                <h3>Manage your portfolio</h3>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <a href="#profile" class="quick-action">
+                                <span>👤</span>
+                                <strong>Edit Profile</strong>
+                                <small>Professional information</small>
+                            </a>
+                            <a href="#projects" class="quick-action">
+                                <span>📁</span>
+                                <strong>Manage Projects</strong>
+                                <small>Portfolio showcase</small>
+                            </a>
+                            <a href="#documents" class="quick-action">
+                                <span>📄</span>
+                                <strong>Update CV</strong>
+                                <small>Professional documents</small>
+                            </a>
+                            <a href="#messages" class="quick-action">
+                                <span>✉</span>
+                                <strong>View Messages</strong>
+                                <small>Contact enquiries</small>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <p class="eyebrow">WEBSITE STATUS</p>
+                        <h3>Portfolio progress</h3>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Profile</span>
+                                <span>In progress</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Projects</span>
+                                <span>In progress</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 55%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Backend</span>
+                                <span>Upcoming</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 10%"></div>
+                            </div>
+                        </div>
+                        <p class="dashboard-note">
+                            These are illustrative progress indicators,
+                            not automatically measured completion values.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section id="profile" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PERSONAL INFORMATION</p>
+                        <h2>My Profile</h2>
+                    </div>
+                </div>
+                <article class="dashboard-card">
+                    <form id="profileForm" class="management-form">
+                        <div class="form-group">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" value="SANJAYA LAMICHHANE" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileTitle">Professional Title</label>
+                            <input type="text" id="profileTitle" value="Business Administration & Operations" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="profileSummary">Professional Summary</label>
+                            <textarea id="profileSummary" rows="5">I am interested in business administration, business operations, professional development and practical problem-solving.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">Contact Email</label>
+                            <input type="email" id="profileEmail" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileLocation">Location</label>
+                            <input type="text" id="profileLocation" value="Nepal">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="dashboard-button">Save Preview</button>
+                        </div>
+                        <p id="profileFeedback" class="dashboard-feedback" role="status"></p>
+                    </form>
+                </article>
+            </section>
+
+            <!-- EDUCATION -->
+            <section id="education" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACADEMIC BACKGROUND</p>
+                        <h2>Education Management</h2>
+                    </div>
+                </div>
+                <article class="dashboard-card">
+                    <form id="educationForm" class="management-form">
+                        <div class="form-group">
+                            <label for="educationQualification">Qualification</label>
+                            <input type="text" id="educationQualification" placeholder="Enter qualification" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="educationInstitution">Institution</label>
+                            <input type="text" id="educationInstitution" placeholder="Enter institution" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="educationYear">Completion Year</label>
+                            <input type="number" id="educationYear" placeholder="e.g. 2017" min="1900" max="2100" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="dashboard-button">Add Education Preview</button>
+                        </div>
+                    </form>
+                    <div id="educationList" class="management-list">
+                        <p class="empty-state">
+                            <span>🎓</span>
+                            Education records will appear here.
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- EXPERIENCE -->
+            <section id="experience" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PROFESSIONAL BACKGROUND</p>
+                        <h2>Experience Management</h2>
+                    </div>
+                </div>
+                <article class="dashboard-card">
+                    <form id="experienceForm" class="management-form">
+                        <div class="form-group">
+                            <label for="experienceRole">Job Title</label>
+                            <input type="text" id="experienceRole" placeholder="Enter job title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="experienceCompany">Company</label>
+                            <input type="text" id="experienceCompany" placeholder="Enter company" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="experienceDescription">Responsibilities</label>
+                            <textarea id="experienceDescription" rows="4" placeholder="Describe your responsibilities" required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="dashboard-button">Add Experience Preview</button>
+                        </div>
+                    </form>
+                    <div id="experienceList" class="management-list">
+                        <p class="empty-state">
+                            <span>💼</span>
+                            Experience records will appear here.
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- PROJECTS -->
+            <section id="projects" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR WORK</p>
+                        <h2>Project Management</h2>
+                    </div>
+                </div>
+                <article class="dashboard-card">
+                    <form id="projectForm" class="management-form">
+                        <div class="form-group">
+                            <label for="projectName">Project Name</label>
+                            <input type="text" id="projectName" placeholder="Enter project name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectCategory">Category</label>
+                            <select id="projectCategory" required>
+                                <option value="">Select category</option>
+                                <option value="Business">Business</option>
+                                <option value="Digital">Digital</option>
+                                <option value="Creative">Creative</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="projectDescription">Project Description</label>
+                            <textarea id="projectDescription" rows="4" placeholder="Describe your project" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectStatus">Status</label>
+                            <select id="projectStatus" required>
+                                <option value="In development">In development</option>
+                                <option value="Ongoing">Ongoing</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="dashboard-button">Add Project Preview</button>
+                        </div>
+                    </form>
+                    <div id="projectList" class="management-list">
+                        <p class="empty-state">
+                            <span>📁</span>
+                            Your projects will appear here.
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- MESSAGES -->
+            <section id="messages" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">COMMUNICATION</p>
+                        <h2>Messages</h2>
+                    </div>
+                </div>
+                <article class="dashboard-card">
+                    <div class="empty-state">
+                        <span>✉</span>
+                        <h3>No connected messages yet</h3>
+                        <p>
+                            Your website enquiries will be displayed here
+                            after the contact form is connected to the
+                            backend in Phase 8.
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- DOCUMENTS -->
+            <section id="documents" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PROFESSIONAL DOCUMENTS</p>
+                        <h2>CV & Documents</h2>
+                    </div>
+                </div>
+                <article class="dashboard-card">
+                    <div class="document-preview">
+                        <div>
+                            <span class="document-icon">📄</span>
+                            <div>
+                                <h3>Professional CV</h3>
+                                <p>Expected file: professional-cv.pdf</p>
+                            </div>
+                        </div>
+                        <a href="assets/documents/professional-cv.pdf" class="document-download" download>Download CV</a>
+                    </div>
+                    <p class="dashboard-note">
+                        Replace this file with your current CV.
+                        Actual document uploading will be implemented
+                        through the backend.
+                    </p>
+                </article>
+            </section>
+
+            <!-- SETTINGS -->
+            <section id="settings" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACCOUNT PREFERENCES</p>
+                        <h2>Settings</h2>
+                    </div>
+                </div>
+                <article class="dashboard-card">
+                    <h3>Website preferences</h3>
+                    <p class="dashboard-description">
+                        Configure your website settings when the
+                        backend becomes available.
+                    </p>
+                    <div class="settings-row">
+                        <div>
+                            <strong>Account security</strong>
+                            <p>Password changes and secure sessions.</p>
+                        </div>
+                        <span>Coming in Phase 8</span>
+                    </div>
+                    <div class="settings-row">
+                        <div>
+                            <strong>Website configuration</strong>
+                            <p>Manage your public portfolio settings.</p>
+                        </div>
+                        <span>Coming in Phase 8</span>
+                    </div>
+                </article>
+            </section>
+
+            <footer class="dashboard-footer">
+                © 2026 SANJAYA LAMICHHANE | Personal Portfolio Dashboard
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

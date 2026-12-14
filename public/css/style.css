@@ -1,0 +1,1131 @@
+/* ========================================
+   PERSONAL PORTFOLIO
+   LUXURY DARK DESIGN SYSTEM
+======================================== */
+
+/* 1. DESIGN VARIABLES */
+
+:root {
+    --bg-primary: #171717;
+    --bg-secondary: #222222;
+    --bg-card: #202020;
+
+    --gold: #C5A46D;
+    --gold-light: #D9BD8B;
+
+    --white: #E8E4DC;
+    --grey: #999999;
+    --border: #303030;
+
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'DM Sans', sans-serif;
+
+    --container-width: 1160px;
+}
+
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--white);
+    font-family: var(--body-font);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(90%, var(--container-width));
+    margin: auto;
+}
+
+.section-padding {
+    padding: 110px 0;
+}
+
+
+/* 3. TYPOGRAPHY */
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+p {
+    color: var(--grey);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+
+/* 4. NAVIGATION */
+
+.header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(23, 23, 23, 0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    min-height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    font-family: var(--heading-font);
+    font-size: 1.45rem;
+    letter-spacing: 1px;
+    color: var(--white);
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo-img {
+    height: 36px;
+    width: auto;
+    max-height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    font-size: 0.88rem;
+    color: var(--grey);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--gold);
+}
+
+.nav-login {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 9px 15px;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.nav-login:hover {
+    background: var(--gold);
+    color: var(--bg-primary);
+}
+
+@media (max-width: 1150px) {
+    .navbar { gap: 14px; }
+    .logo { font-size: 1.3rem; }
+    .logo-img { height: 32px; max-height: 32px; }
+    .nav-menu { gap: 13px; }
+    .nav-link { font-size: 0.82rem; }
+    .nav-login { padding: 8px 12px; font-size: 0.72rem; }
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--gold);
+    margin: 6px 0;
+}
+
+
+/* 5. HERO SECTION */
+
+.hero {
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding-top: 90px;
+    padding-bottom: 75px;
+    background:
+        radial-gradient(
+            ellipse at 85% 35%,
+            rgba(197, 164, 109, 0.08),
+            transparent 40%
+        ),
+        var(--bg-primary);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-content h1 {
+    max-width: 620px;
+    margin-bottom: 27px;
+}
+
+.hero-content h1 span,
+.section-heading h2 span,
+.contact-content h2 span {
+    color: var(--gold);
+    display: block;
+}
+
+.hero-description {
+    max-width: 540px;
+    font-size: 0.98rem;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 25px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #171717;
+    border: 1px solid var(--gold);
+}
+
+.btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.hero-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 55px;
+}
+
+.gold-line {
+    height: 1px;
+    width: 40px;
+    background: var(--gold);
+}
+
+.hero-caption p {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+}
+
+/* 6. PROFILE PORTRAIT */
+
+.hero-visual {
+    position: relative;
+    padding: 15px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.portrait-frame {
+    border: 1px solid rgba(197, 164, 109, 0.45);
+    padding: 12px;
+    background: var(--bg-secondary);
+    position: relative;
+    width: 100%;
+}
+
+.profile-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    display: none;
+}
+
+.profile-image.loaded {
+    display: block;
+}
+
+.portrait-placeholder {
+    min-height: 430px;
+    background: linear-gradient(
+        145deg,
+        #39342C,
+        #252525 55%,
+        #171717
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.portrait-placeholder.hidden {
+    display: none;
+}
+
+.portrait-icon {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.portrait-placeholder p {
+    color: var(--white);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+}
+
+.portrait-placeholder small {
+    color: var(--grey);
+    margin-top: 10px;
+}
+
+.portrait-label {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 5px 5px;
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+.floating-note {
+    position: absolute;
+    bottom: 65px;
+    left: -35px;
+    background: #252525;
+    border: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.floating-note span {
+    color: var(--gold);
+    font-size: 0.7rem;
+}
+
+.floating-note p {
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+.hero-bottom {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 70px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--grey);
+}
+
+.scroll-line {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+}
+
+
+/* 7. SECTION HEADINGS */
+
+.section-heading {
+    max-width: 750px;
+    margin-bottom: 60px;
+}
+
+.section-heading h2 {
+    margin-bottom: 20px;
+}
+
+.section-description {
+    max-width: 580px;
+    font-size: 0.95rem;
+}
+
+
+/* 8. ABOUT SECTION */
+
+.about {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+}
+
+.large-text {
+    font-family: var(--heading-font);
+    color: var(--white);
+    font-size: 1.8rem;
+    line-height: 1.6;
+}
+
+.about-details p {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+
+/* 9. EXPERTISE SECTION */
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.expertise-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 35px;
+    min-height: 220px;
+    transition: 0.3s;
+}
+
+.expertise-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+.expertise-card h3 {
+    margin: 22px 0 12px;
+}
+
+.expertise-card p {
+    font-size: 0.9rem;
+}
+
+
+/* 10. PROJECT SECTION */
+
+.projects {
+    background: var(--bg-secondary);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.project-visual {
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    background: linear-gradient(135deg, #39342C, #1A1A1A);
+}
+
+.project-visual span {
+    color: var(--gold);
+    font-size: 0.8rem;
+}
+
+.project-visual p {
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+.project-visual-two {
+    background: linear-gradient(135deg, #343A37, #1A1A1A);
+}
+
+.project-visual-three {
+    background: linear-gradient(135deg, #40372C, #1A1A1A);
+}
+
+.project-info {
+    padding: 28px;
+}
+
+.project-category {
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+.project-info h3 {
+    margin: 15px 0;
+}
+
+.project-info > p:not(.project-category) {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+.project-status {
+    display: inline-block;
+    color: var(--grey);
+    font-size: 0.63rem;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+
+/* 11. PERSONAL PHILOSOPHY */
+
+.philosophy {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(197, 164, 109, 0.08),
+            transparent 65%
+        ),
+        var(--bg-primary);
+    text-align: center;
+}
+
+.philosophy-content {
+    max-width: 850px;
+}
+
+.philosophy-content h2 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    margin: 35px 0;
+}
+
+.philosophy-line {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 35px auto;
+}
+
+.philosophy-content > p:last-child {
+    font-size: 0.95rem;
+}
+
+
+/* 12. CONTACT */
+
+.contact {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 100px;
+}
+
+.contact-content h2 {
+    margin-bottom: 25px;
+}
+
+.contact-content > p:last-child {
+    max-width: 500px;
+}
+
+.contact-details {
+    padding-top: 30px;
+}
+
+.contact-item {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+    margin-bottom: 10px;
+}
+
+.contact-item span {
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.contact-item p {
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.contact-details .btn {
+    margin-top: 30px;
+}
+
+
+/* 13. FOOTER */
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-content p,
+.footer-link {
+    font-size: clamp(0.72rem, 1vw, 0.85rem);
+    color: var(--grey);
+    font-weight: 400;
+}
+
+.footer-link:hover {
+    color: var(--gold);
+}
+
+
+/* 14. REVEAL ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 15. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .hero-grid {
+        gap: 35px;
+    }
+
+    .about-grid,
+    .contact-grid {
+        gap: 45px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-menu {
+        gap: 18px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .section-padding {
+        padding: 75px 0;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        padding: 25px 5%;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.7rem, 12vw, 4rem);
+    }
+
+    .hero-visual {
+        max-width: 470px;
+        margin: 20px auto 0;
+        width: 100%;
+    }
+
+    .portrait-placeholder,
+    .profile-image {
+        min-height: 360px;
+        height: 360px;
+    }
+
+    .floating-note {
+        left: -5px;
+        bottom: 65px;
+    }
+
+    .hero-bottom {
+        margin-top: 55px;
+    }
+
+    .expertise-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .large-text {
+        font-size: 1.55rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .portrait-placeholder,
+    .profile-image {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .expertise-card,
+    .project-info {
+        padding: 24px;
+    }
+
+}
+
+
+/* 16. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   UIVESE LOADER — ugly-bullfrog-62
+   From Uiverse.io by jeremyssocial
+   https://uiverse.io/jeremyssocial/ugly-bullfrog-62
+   MIT License, Copyright (c) jeremyssocial (nr.bln)
+   Scoped with uf- prefix to avoid collisions
+   ======================================== */
+
+@keyframes uf-blinkCursor {
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+@keyframes uf-typeAndDelete {
+    0%,
+    10% {
+        width: 0;
+    }
+    45%,
+    55% {
+        width: 6.2em;
+    }
+    90%,
+    100% {
+        width: 0;
+    }
+}
+
+.uf-terminal-loader {
+    border: 0.1em solid #333;
+    background-color: #1a1a1a;
+    color: #0f0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1em;
+    padding: 1.5em 1em;
+    width: 12em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: none;
+    margin: 1rem auto;
+}
+
+.uf-terminal-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.5em;
+    background-color: #333;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    padding: 0 0.4em;
+    box-sizing: border-box;
+}
+
+.uf-terminal-controls {
+    float: right;
+}
+
+.uf-control {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-left: 0.4em;
+    border-radius: 50%;
+    background-color: #777;
+}
+
+.uf-control.close {
+    background-color: #e33;
+}
+
+.uf-control.minimize {
+    background-color: #ee0;
+}
+
+.uf-control.maximize {
+    background-color: #0b0;
+}
+
+.uf-terminal-title {
+    float: left;
+    line-height: 1.5em;
+    color: #eee;
+}
+
+.uf-text {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 0.2em solid green;
+    animation:
+        uf-typeAndDelete 4s steps(11) infinite,
+        uf-blinkCursor 0.5s step-end infinite alternate;
+    margin-top: 1.5em;
+}
+
+/* ========================================
+   UIVESE CHAT — chilly-rattlesnake-8
+   From Uiverse.io by ahmed150up
+   https://uiverse.io/ahmed150up/chilly-rattlesnake-8
+   MIT License, Copyright (c) ahmed150up (Ahmed Mostafa)
+   Scoped with cr- prefix to avoid collisions
+   Adapted to portfolio dark theme
+   ======================================== */
+
+.cr-chat-widget {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+}
+
+.cr-chat-toggle {
+    background-color: var(--gold);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: 50%;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.cr-chat-toggle:hover {
+    transform: scale(1.1);
+    background-color: var(--gold-light);
+}
+
+.cr-chat-toggle.hidden {
+    display: none;
+}
+
+.cr-card {
+    width: 260px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    position: absolute;
+    bottom: 4.5rem;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cr-card.open {
+    display: flex;
+}
+
+.cr-chat-header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    font-size: 18px;
+    font-family: var(--body-font);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+.cr-chat-window {
+    height: 220px;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: var(--bg-primary);
+}
+
+.cr-message-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cr-message-list li {
+    background-color: var(--bg-secondary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--white);
+    max-width: 85%;
+    align-self: flex-start;
+}
+
+.cr-message-list li.sent {
+    align-self: flex-end;
+    background-color: var(--gold);
+    color: var(--bg-primary);
+}
+
+.cr-chat-input {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-top: 1px solid var(--border);
+    background-color: var(--bg-card);
+}
+
+.cr-message-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    outline: none;
+    padding: 6px 10px;
+    font-size: 14px;
+    font-family: var(--body-font);
+    color: var(--white);
+    background-color: var(--bg-primary);
+    border-radius: 4px;
+}
+
+.cr-message-input::placeholder {
+    color: var(--grey);
+}
+
+.cr-send-button {
+    border: none;
+    outline: none;
+    background-color: var(--gold);
+    color: var(--bg-primary);
+    font-size: 14px;
+    font-family: var(--body-font);
+    padding: 6px 14px;
+    cursor: pointer;
+    margin-left: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.cr-send-button:hover {
+    background-color: var(--gold-light);
+}
+
+.cr-send-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

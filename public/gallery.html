@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional photo gallery — upload and display your work imagery.">
+    <title>Professional Gallery | SANJAYA LAMICHHANE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="Sanjaya Lamichhane logo" class="logo-img">SANJAYA<span>LAMICHHANE.</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About Me</a></li>
+            <li><a href="profile.html" class="nav-link">Professional Profile</a></li>
+            <li><a href="experience.html" class="nav-link">Experience</a></li>
+            <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="resume.html" class="nav-link">My CV</a></li>
+            <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+            <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container reveal">
+            <p class="eyebrow">PROFESSIONAL GALLERY</p>
+            <h1>
+                Capturing
+                <span>professional moments.</span>
+            </h1>
+            <p class="page-description">
+                Upload your professional photographs and they will appear
+                in the gallery instantly.
+            </p>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <div class="container gallery-section">
+
+            <!-- Upload Area -->
+            <div class="gallery-upload reveal">
+                <div class="upload-card">
+                    <div class="upload-dropzone" id="dropzone">
+                        <span class="upload-eyebrow">Upload Photos</span>
+                        <h3>Drag &amp; drop photos here</h3>
+                        <p>or click to browse</p>
+                        <label class="upload-btn" id="browseLabel">
+                            Choose Files
+                            <input type="file" id="galleryFileInput" multiple
+                                   accept="image/jpeg,image/png,image/webp,image/gif"
+                                   style="display:none;">
+                        </label>
+                        <p class="upload-hint">
+                            Supports JPG, PNG, WEBP, GIF &bull; Max 10MB each &bull; Up to 20 files at once
+                        </p>
+                    </div>
+                    <button class="btn btn-primary" id="galleryUploadBtn" disabled>
+                        Upload Selected Photos
+                    </button>
+                    <p id="galleryUploadStatus" role="status"></p>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid"></div>
+
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="Sanjaya Lamichhane logo" class="logo-img">SANJAYA<span>LAMICHHANE.</span>
+        </a>
+        <p>© <span id="currentYear"></span> SANJAYA LAMICHHANE. All rights reserved.</p>
+        <a href="index.html" class="footer-link">HOME ↑</a>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const grid = document.getElementById("galleryGrid");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("galleryFileInput");
+    const uploadBtn = document.getElementById("galleryUploadBtn");
+    const status = document.getElementById("galleryUploadStatus");
+    let selectedFiles = [];
+
+    // ---------- Load existing gallery images ----------
+    async function loadGallery() {
+        try {
+            const res = await fetch("/api/uploads/gallery/list");
+            const data = await res.json();
+            renderGallery(data.files || []);
+        } catch (err) {
+            console.error("Load gallery error:", err);
+            grid.innerHTML = `<div class="empty-gallery"><span>⚠️</span><p>Unable to load gallery.</p></div>`;
+        }
+    }
+
+    function renderGallery(files) {
+        if (!files || files.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-gallery">
+                    <span>📷</span>
+                    <p>No professional photos uploaded yet.</p>
+                    <p>Use the upload area above to add your images.</p>
+                </div>
+            `;
+            return;
+        }
+
+        grid.innerHTML = files.map((f, i) => {
+            const url = `/api/uploads/gallery-images/${f}`;
+            return `
+                <article class="gallery-card reveal">
+                    <img src="${url}" alt="Professional photo ${i + 1}" loading="lazy">
+                    <div class="gallery-info-overlay">
+                        <span>${f}</span>
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+    // ---------- Drag & drop ----------
+    dropzone.addEventListener("click", () => fileInput.click());
+
+    ["dragenter", "dragover"].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropzone.classList.add("drag-over");
+        });
+    });
+
+    ["dragleave", "drop"].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropzone.classList.remove("drag-over");
+        });
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+        const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith("image/"));
+        handleFiles(files);
+    });
+
+    fileInput.addEventListener("change", (e) => {
+        handleFiles(Array.from(e.target.files));
+    });
+
+    function handleFiles(files) {
+        selectedFiles = files;
+        if (selectedFiles.length > 0) {
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = `Upload ${selectedFiles.length} Selected Photo${selectedFiles.length > 1 ? "s" : ""}`;
+            status.textContent = "";
+        } else {
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = "Upload Selected Photos";
+        }
+    }
+
+    // ---------- Upload ----------
+    uploadBtn.addEventListener("click", async () => {
+        if (selectedFiles.length === 0) return;
+
+        const formData = new FormData();
+        selectedFiles.forEach(f => formData.append("photos", f));
+
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = "Uploading...";
+        status.textContent = "";
+        status.className = "";
+
+        try {
+            const res = await fetch("/api/uploads/gallery", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                status.textContent = data.message;
+                status.className = "success";
+                selectedFiles = [];
+                fileInput.value = "";
+                uploadBtn.disabled = true;
+                uploadBtn.textContent = "Upload Selected Photos";
+                loadGallery();
+            } else {
+                status.textContent = data.error || "Upload failed.";
+                status.className = "error";
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = `Upload ${selectedFiles.length} Selected Photo${selectedFiles.length > 1 ? "s" : ""}`;
+            }
+        } catch (err) {
+            status.textContent = "Network error. Please try again.";
+            status.className = "error";
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = `Upload ${selectedFiles.length} Selected Photo${selectedFiles.length > 1 ? "s" : ""}`;
+        }
+    });
+
+    // Initial load
+    loadGallery();
+});
+</script>
+</body>
+</html>
